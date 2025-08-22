@@ -124,4 +124,59 @@ function sortStudentsByOverallAverage($grades) {
 
     return $sortedGrades;
 }
+
+// 3. Display the results of each function call and test with different inputs
+
+echo "<h2>Student Grade Management System</h2>";
+echo "<h3>Initial Grades:</h3>";
+echo "<pre>";
+print_r($studentGrades);
+echo "</pre>";
+
+echo "<hr>";
+
+// Test calculateAverage()
+$student = 'Bob';
+$average = calculateAverage($studentGrades, $student);
+echo "<h3>1. Calculate Average</h3>";
+if ($average !== null) {
+    echo "The average grade for " . $student . " is: " . number_format($average, 2) . "<br>";
+} else {
+    echo "Student " . $student . " not found.<br>";
+}
+
+echo "<hr>";
+
+// Test findTopStudent()
+$subject = 'Math';
+$topStudent = findTopStudent($studentGrades, $subject);
+echo "<h3>2. Find Top Student</h3>";
+if ($topStudent !== null) {
+    echo "The top student in " . $subject . " is: " . $topStudent . "<br>";
+} else {
+    echo "Subject " . $subject . " not found.<br>";
+}
+
+echo "<hr>";
+
+// Test classAverage()
+$subject = 'Science';
+$classAvg = classAverage($studentGrades, $subject);
+echo "<h3>3. Class Average</h3>";
+if ($classAvg !== null) {
+    echo "The class average for " . $subject . " is: " . number_format($classAvg, 2) . "<br>";
+} else {
+    echo "Subject " . $subject . " not found.<br>";
+}
+
+echo "<hr>";
+
+// Test sortStudentsByOverallAverage()
+$sortedStudents = sortStudentsByOverallAverage($studentGrades);
+echo "<h3>4. Sort Students by Overall Average</h3>";
+echo "Students sorted by overall average (highest to lowest):<br>";
+echo "<pre>";
+print_r($sortedStudents);
+echo "</pre>";
+
 ?>
